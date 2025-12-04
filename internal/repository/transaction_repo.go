@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/victo/go-crossborder-service/internal/domain"
+	"github.com/victo/go-crossborder-service/internal/infrastructure"
 	"github.com/victo/go-crossborder-service/internal/interfaces"
 	"gorm.io/gorm"
 )
@@ -18,7 +19,8 @@ func NewTransactionRepository(db *gorm.DB) interfaces.TransactionRepository {
 }
 
 func (r *transactionRepo) Create(ctx context.Context, tx *domain.Transaction) error {
-	return r.db.WithContext(ctx).Create(tx).Error
+	db := infrastructure.GetDBFromContext(ctx, r.db)
+	return db.WithContext(ctx).Create(tx).Error
 }
 
 func (r *transactionRepo) GetByID(ctx context.Context, id int64) (*domain.Transaction, error) {

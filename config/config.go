@@ -8,6 +8,7 @@ type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
 	Redis    RedisConfig
+	RabbitMQ RabbitMQConfig
 	Auth     AuthConfig
 }
 
@@ -35,6 +36,10 @@ type RedisConfig struct {
 	DB       int
 }
 
+type RabbitMQConfig struct {
+	URL string
+}
+
 func LoadConfig() (*Config, error) {
 	viper.SetConfigName("config")
 	viper.SetConfigType("yaml")
@@ -53,6 +58,7 @@ func LoadConfig() (*Config, error) {
 	viper.SetDefault("redis.addr", "localhost:6379")
 	viper.SetDefault("redis.password", "")
 	viper.SetDefault("redis.db", 0)
+	viper.SetDefault("rabbitmq.url", "amqp://guest:guest@localhost:5672/")
 	viper.SetDefault("auth.privatekeypath", "certs/private.pem")
 	viper.SetDefault("auth.publickeypath", "certs/public.pem")
 

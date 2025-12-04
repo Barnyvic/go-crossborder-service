@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rsa"
 	"errors"
+	"log/slog"
 	"os"
 	"time"
 
@@ -70,6 +71,7 @@ func (s *authService) Register(ctx context.Context, name, email, password string
 }
 
 func (s *authService) Login(ctx context.Context, email, password string) (*domain.TokenPair, error) {
+	slog.Info("Login attempt", "email", email)
 	user, err := s.userRepo.GetByEmail(ctx, email)
 	if err != nil {
 		return nil, domain.ErrInvalidCredentials

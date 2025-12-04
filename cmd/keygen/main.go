@@ -14,7 +14,6 @@ func main() {
 		panic(err)
 	}
 
-	// Encode Private Key to PEM
 	privateKeyBytes := x509.MarshalPKCS1PrivateKey(privateKey)
 	privateKeyPEM := pem.EncodeToMemory(&pem.Block{
 		Type:  "RSA PRIVATE KEY",
@@ -24,7 +23,6 @@ func main() {
 		panic(err)
 	}
 
-	// Generate Public Key
 	publicKey := &privateKey.PublicKey
 	publicKeyBytes, err := x509.MarshalPKIXPublicKey(publicKey)
 	if err != nil {

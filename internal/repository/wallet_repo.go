@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/victo/go-crossborder-service/internal/domain"
+	"github.com/victo/go-crossborder-service/internal/infrastructure"
 	"github.com/victo/go-crossborder-service/internal/interfaces"
 	"gorm.io/gorm"
 )
@@ -18,7 +19,8 @@ func NewWalletRepository(db *gorm.DB) interfaces.WalletRepository {
 }
 
 func (r *walletRepo) Create(ctx context.Context, wallet *domain.Wallet) error {
-	return r.db.WithContext(ctx).Create(wallet).Error
+	db := infrastructure.GetDBFromContext(ctx, r.db)
+	return db.WithContext(ctx).Create(wallet).Error
 }
 
 func (r *walletRepo) GetByUserID(ctx context.Context, userID int64) ([]*domain.Wallet, error) {
@@ -41,8 +43,8 @@ func (r *walletRepo) GetByUserIDAndCurrency(ctx context.Context, userID int64, c
 }
 
 func (r *walletRepo) UpdateBalance(ctx context.Context, walletID int64, amount float64) error {
-	// Use GORM's update with expression to handle concurrency safely at DB level
-	result := r.db.WithContext(ctx).Model(&domain.Wallet{}).
+	db := infrastructure.GetDBFromContext(ctx, r.db)
+	result := db.WithContext(ctx).Model(&domain.Wallet{}).
 		Where("id = ?", walletID).
 		Update("balance", gorm.Expr("balance + ?", amount))
 	
